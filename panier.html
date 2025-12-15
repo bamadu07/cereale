@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panier - CTB Bango</title>
+    <meta name="description" content="Votre panier - Centre de Transformation de Bango">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #e6a106;
+            --secondary-color: #0a5c36;
+            --light-color: #f9f5e9;
+            --dark-color: #2d2d2d;
+            --accent-color: #d35400;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header compact */
+        header {
+            background: white;
+            padding: 12px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-circle {
+            width: 45px;
+            height: 45px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary-color);
+            background: rgba(230, 161, 6, 0.1);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            cursor: pointer;
+        }
+
+        /* Hero compact */
+        .page-hero {
+            padding: 60px 0 40px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-hero h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .page-hero p {
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Cart container */
+        .cart-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (min-width: 768px) {
+            .cart-container {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        /* Cart items */
+        .cart-items-section h2 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--light-color);
+            border-radius: 8px;
+        }
+
+        .empty-cart i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .empty-cart h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .empty-cart p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--accent-color);
+        }
+
+        /* Cart item */
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 15px;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .quantity-btn {
+            width: 25px;
+            height: 25px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .quantity-input {
+            width: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 3px;
+        }
+
+        .remove-item {
+            color: #ff6b6b;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        /* Order summary */
+        .order-summary {
+            background: var(--light-color);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .order-summary h2 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .summary-details {
+            margin-bottom: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .summary-row.total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            padding-top: 10px;
+            border-top: 1px solid #ddd;
+        }
+
+        .shipping-options {
+            margin: 15px 0;
+        }
+
+        .shipping-option {
+            margin-bottom: 10px;
+        }
+
+        .shipping-option label {
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .continue-shopping {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .continue-shopping a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        /* Recommendations */
+        .cart-recommendations {
+            margin-top: 40px;
+        }
+
+        .cart-recommendations h2 {
+            text-align: center;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-info h3 {
+            color: var(--secondary-color);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .product-info p {
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.85rem;
+        }
+
+        /* Footer compact */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-section p, .footer-section li {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-bottom: 8px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #999;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 15px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                flex-direction: column;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            .page-hero h1 {
+                font-size: 1.6rem;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+            }
+            
+            .cart-item-image {
+                width: 100%;
+                height: 150px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-circle">CTB</div>
+                <div class="logo-text">
+                    <h1>Centre de <span>Transformation</span> de Bango</h1>
+                </div>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="produits.html">Produits</a></li>
+                    <li><a href="a-propos.html">À propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="panier.html" class="active"><i class="fas fa-shopping-cart"></i></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Votre Panier</h1>
+            <p>Révisez vos articles et procédez à la commande</p>
+        </div>
+    </section>
+
+    <!-- Cart -->
+    <section class="cart-page">
+        <div class="container">
+            <div class="cart-container">
+                <!-- Cart Items -->
+                <div class="cart-items-section">
+                    <h2>Articles dans votre panier</h2>
+                    <div id="cartItemsContainer">
+                        <!-- Les articles seront chargés ici -->
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <h2>Résumé</h2>
+                    
+                    <div class="summary-details">
+                        <div class="summary-row">
+                            <span>Sous-total</span>
+                            <span id="subtotal">0 XOF</span>
+                        </div>
+                        
+                        <div class="summary-row">
+                            <span>Livraison</span>
+                            <span id="shipping">0 XOF</span>
+                        </div>
+                        
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span id="total">0 XOF</span>
+                        </div>
+                    </div>
+                    
+                    <div class="shipping-info">
+                        <h3>Livraison</h3>
+                        <div class="shipping-options">
+                            <div class="shipping-option">
+                                <input type="radio" id="pickup" name="shipping" value="0" checked>
+                                <label for="pickup">
+                                    <strong>Retrait sur place</strong>
+                                    <p>0 XOF</p>
+                                </label>
+                            </div>
+                            
+                            <div class="shipping-option">
+                                <input type="radio" id="delivery" name="shipping" value="1000">
+                                <label for="delivery">
+                                    <strong>Livraison</strong>
+                                    <p>1 000 XOF</p>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn" id="checkoutBtn" style="width: 100%; margin-top: 20px;" disabled>Commander</button>
+                    
+                    <div class="continue-shopping">
+                        <a href="produits.html">← Continuer vos achats</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="cart-recommendations">
+                <h2>Produits suggérés</h2>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Mbouraké">
+                        <div class="product-info">
+                            <h3>Mbouraké</h3>
+                            <p>Biscuits croustillants à base de mil</p>
+                            <div class="product-price">1 200 XOF</div>
+                            <button class="btn btn-small add-to-cart-reco" data-id="4">Ajouter</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Jus Naturel">
+                        <div class="product-info">
+                            <h3>Jus Naturels</h3>
+                            <p>Jus 100% naturel en bissap</p>
+                            <div class="product-price">1 000 XOF</div>
+                            <button class="btn btn-small add-to-cart-reco" data-id="5">Ajouter</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1594736797933-d0c6e4d6d6c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Savon Artisanal">
+                        <div class="product-info">
+                            <h3>Savon au Karité</h3>
+                            <p>Savon traditionnel</p>
+                            <div class="product-price">800 XOF</div>
+                            <button class="btn btn-small add-to-cart-reco" data-id="6">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Bango, Saint-Louis</p>
+                    <p><i class="fas fa-phone"></i> +221 33 123 45 67</p>
+                    <p><i class="fas fa-envelope"></i> contact@ctbango.sn</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="produits.html">Produits</a></li>
+                        <li><a href="a-propos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Horaires</h3>
+                    <p>Lun-Ven: 8h-18h</p>
+                    <p>Samedi: 8h-16h</p>
+                    <p>Dimanche: Fermé</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Centre de Transformation de Bango</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+            this.innerHTML = navMenu.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Sample product data
+        const products = {
+            1: { name: "Céréales Locales Mix", price: 2500, image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+            2: { name: "Couscous de Mil", price: 2200, image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+            3: { name: "Céréales Anciennes", price: 2550, image: "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+            4: { name: "Thiakry Traditionnel", price: 1500, image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+            5: { name: "Arraw de Mil", price: 1800, image: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+            6: { name: "Mbouraké", price: 1200, image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" }
+        };
+
+        // Load cart from localStorage
+        let cart = JSON.parse(localStorage.getItem('ctbango_cart')) || [];
+
+        // Display cart items
+        function displayCart() {
+            const container = document.getElementById('cartItemsContainer');
+            const subtotalEl = document.getElementById('subtotal');
+            const totalEl = document.getElementById('total');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Votre panier est vide</h3>
+                        <p>Ajoutez des produits depuis notre boutique</p>
+                        <a href="produits.html" class="btn">Voir nos produits</a>
+                    </div>
+                `;
+                subtotalEl.textContent = "0 XOF";
+                totalEl.textContent = "0 XOF";
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            let subtotal = 0;
+            let html = '';
+
+            cart.forEach((item, index) => {
+                const product = products[item.id];
+                if (product) {
+                    const itemTotal = product.price * item.quantity;
+                    subtotal += itemTotal;
+
+                    html += `
+                        <div class="cart-item" data-index="${index}">
+                            <img src="${product.image}" alt="${product.name}" class="cart-item-image">
+                            <div class="cart-item-details">
+                                <div class="cart-item-name">${product.name}</div>
+                                <div class="cart-item-price">${product.price} XOF</div>
+                                <div class="cart-item-actions">
+                                    <div class="quantity-selector">
+                                        <button class="quantity-btn minus" data-index="${index}">-</button>
+                                        <input type="number" class="quantity-input" value="${item.quantity}" min="1" max="10" data-index="${index}">
+                                        <button class="quantity-btn plus" data-index="${index}">+</button>
+                                    </div>
+                                    <div class="remove-item" data-index="${index}">
+                                        <i class="fas fa-trash"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            container.innerHTML = html;
+            updateTotals(subtotal);
+            checkoutBtn.disabled = false;
+            attachCartEvents();
+        }
+
+        // Update totals
+        function updateTotals(subtotal) {
+            const shippingEl = document.getElementById('shipping');
+            const totalEl = document.getElementById('total');
+            const subtotalEl = document.getElementById('subtotal');
+
+            const shipping = parseInt(document.querySelector('input[name="shipping"]:checked').value);
+            
+            subtotalEl.textContent = `${subtotal} XOF`;
+            shippingEl.textContent = `${shipping} XOF`;
+            totalEl.textContent = `${subtotal + shipping} XOF`;
+        }
+
+        // Attach events to cart items
+        function attachCartEvents() {
+            // Quantity buttons
+            document.querySelectorAll('.quantity-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    const input = document.querySelector(`.quantity-input[data-index="${index}"]`);
+                    let quantity = parseInt(input.value);
+
+                    if (this.classList.contains('minus') && quantity > 1) {
+                        quantity--;
+                    } else if (this.classList.contains('plus') && quantity < 10) {
+                        quantity++;
+                    }
+
+                    input.value = quantity;
+                    cart[index].quantity = quantity;
+                    localStorage.setItem('ctbango_cart', JSON.stringify(cart));
+                    displayCart();
+                });
+            });
+
+            // Remove items
+            document.querySelectorAll('.remove-item').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    cart.splice(index, 1);
+                    localStorage.setItem('ctbango_cart', JSON.stringify(cart));
+                    displayCart();
+                });
+            });
+
+            // Shipping options
+            document.querySelectorAll('input[name="shipping"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    displayCart();
+                });
+            });
+        }
+
+        // Add to cart from recommendations
+        document.querySelectorAll('.add-to-cart-reco').forEach(button => {
+            button.addEventListener('click', function() {
+                const productId = parseInt(this.getAttribute('data-id'));
+                const existingItem = cart.find(item => item.id === productId);
+
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push({
+                        id: productId,
+                        quantity: 1
+                    });
+                }
+
+                localStorage.setItem('ctbango_cart', JSON.stringify(cart));
+                displayCart();
+                
+                // Animation feedback
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i>';
+                setTimeout(() => this.innerHTML = originalText, 1000);
+            });
+        });
+
+        // Checkout button
+        document.getElementById('checkoutBtn').addEventListener('click', function() {
+            const total = parseInt(document.getElementById('total').textContent);
+            if (total > 0) {
+                if (confirm(`Confirmer la commande de ${total} XOF?`)) {
+                    alert('Commande confirmée! Nous vous contacterons pour les détails.');
+                    cart = [];
+                    localStorage.setItem('ctbango_cart', JSON.stringify(cart));
+                    displayCart();
+                }
+            }
+        });
+
+        // Initialize
+        displayCart();
+    </script>
+</body>
+</html>

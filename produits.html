@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produits - Centre de Transformation de Bango</title>
+    <meta name="description" content="Céréales, thiakry, arraw et produits locaux de Bango, Saint-Louis">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #e6a106;
+            --secondary-color: #0a5c36;
+            --light-color: #f9f5e9;
+            --dark-color: #2d2d2d;
+            --accent-color: #d35400;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header compact */
+        header {
+            background: white;
+            padding: 12px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-circle {
+            width: 45px;
+            height: 45px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary-color);
+            background: rgba(230, 161, 6, 0.1);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            cursor: pointer;
+        }
+
+        /* Hero avec image de fond */
+        .page-hero {
+            padding: 80px 0 60px;
+            background: 
+                linear-gradient(rgba(10, 92, 54, 0.8), rgba(230, 161, 6, 0.7)),
+                url('https://images.unsplash.com/photo-1542826438-bd32f43d626f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .page-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .page-hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 20px;
+            opacity: 0.95;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* Filtres compacts */
+        .product-filters {
+            padding: 15px 0;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 0.95rem;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .filter-btn {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Catégories compactes */
+        .product-categories {
+            margin-bottom: 25px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .categories-nav {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            padding-bottom: 10px;
+        }
+
+        .category-link {
+            white-space: nowrap;
+            padding: 10px 15px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .category-link:hover,
+        .category-link.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Grille de produits compacte */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: white;
+            z-index: 2;
+        }
+
+        .badge-best { background: #ff6b6b; }
+        .badge-new { background: #3498db; }
+        .badge-sale { background: #27ae60; }
+
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-info h3 {
+            color: var(--secondary-color);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .product-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 0.9rem;
+            margin-right: 8px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-color);
+        }
+
+        .btn-outline {
+            width: 40px;
+            background: white;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        /* En-tête de catégorie */
+        .category-section {
+            margin-bottom: 40px;
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .category-title {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+        }
+
+        .category-count {
+            background: var(--primary-color);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Footer compact */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-section p, .footer-section li {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-bottom: 8px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            background: #333;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #999;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 15px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                flex-direction: column;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            .page-hero {
+                background-attachment: scroll;
+                padding: 60px 0 40px;
+            }
+            
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-title {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-hero {
+                padding: 50px 0 30px;
+            }
+            
+            .page-hero h1 {
+                font-size: 1.7rem;
+            }
+            
+            .filter-buttons {
+                justify-content: center;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-circle">CTB</div>
+                <div class="logo-text">
+                    <h1>Centre de <span>Transformation</span> de Bango</h1>
+                </div>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="produits.html" class="active">Produits</a></li>
+                    <li><a href="a-propos.html">À propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="panier.html"><i class="fas fa-shopping-cart"></i></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero avec image de fond -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Nos Produits Locaux</h1>
+            <p>Céréales, thiakry et produits traditionnels de Bango</p>
+        </div>
+    </section>
+
+    <!-- Filtres -->
+    <section class="product-filters">
+        <div class="container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="productSearch" placeholder="Rechercher un produit...">
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+                <button class="filter-btn" data-filter="popular">Populaires</button>
+                <button class="filter-btn" data-filter="new">Nouveaux</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catégories -->
+    <section class="product-categories">
+        <div class="container">
+            <div class="categories-nav">
+                <a href="#cereales" class="category-link active" data-category="cereales">
+                    <i class="fas fa-bread-slice"></i> Céréales
+                </a>
+                <a href="#laitiers" class="category-link" data-category="laitiers">
+                    <i class="fas fa-cheese"></i> Laitiers
+                </a>
+                <a href="#farines" class="category-link" data-category="farines">
+                    <i class="fas fa-wheat-awn"></i> Farines
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produits -->
+    <section class="products-section">
+        <div class="container">
+            <!-- Céréales -->
+            <div class="category-section" id="cereales">
+                <div class="category-header">
+                    <h2 class="category-title">Céréales Locales</h2>
+                    <span class="category-count">3 produits</span>
+                </div>
+                <div class="products-grid">
+                    <!-- Céréales Mix -->
+                    <div class="product-card" data-category="cereales" data-popular="true">
+                        <div class="product-badge badge-best">Best-seller</div>
+                        <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Céréales">
+                        <div class="product-info">
+                            <h3>Céréales Locales Mix</h3>
+                            <p class="product-description">Mélange premium de mil, maïs et sorgho cultivés localement.</p>
+                            <div class="product-price">2 500 XOF</div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary add-to-cart" data-id="1">
+                                    <i class="fas fa-cart-plus"></i> Ajouter
+                                </button>
+                                <button class="btn btn-outline wishlist" data-id="1">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Couscous de Mil -->
+                    <div class="product-card" data-category="cereales" data-new="true">
+                        <div class="product-badge badge-new">Nouveau</div>
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Couscous">
+                        <div class="product-info">
+                            <h3>Couscous de Mil</h3>
+                            <p class="product-description">Couscous traditionnel préparé à partir de mil finement moulu.</p>
+                            <div class="product-price">2 200 XOF</div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary add-to-cart" data-id="2">
+                                    <i class="fas fa-cart-plus"></i> Ajouter
+                                </button>
+                                <button class="btn btn-outline wishlist" data-id="2">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Céréales Anciennes -->
+                    <div class="product-card" data-category="cereales" data-promo="true">
+                        <div class="product-badge badge-sale">Promo</div>
+                        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Céréales anciennes">
+                        <div class="product-info">
+                            <h3>Céréales Anciennes</h3>
+                            <p class="product-description">Mélange unique de céréales anciennes cultivées traditionnellement.</p>
+                            <div class="product-price">
+                                <span class="old-price">3 000 XOF</span>
+                                <span>2 550 XOF</span>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary add-to-cart" data-id="3">
+                                    <i class="fas fa-cart-plus"></i> Ajouter
+                                </button>
+                                <button class="btn btn-outline wishlist" data-id="3">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produits Laitiers -->
+            <div class="category-section" id="laitiers">
+                <div class="category-header">
+                    <h2 class="category-title">Produits Laitiers</h2>
+                    <span class="category-count">3 produits</span>
+                </div>
+                <div class="products-grid">
+                    <!-- Thiakry -->
+                    <div class="product-card" data-category="laitiers" data-popular="true">
+                        <div class="product-badge badge-best">Best-seller</div>
+                        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Thiakry">
+                        <div class="product-info">
+                            <h3>Thiakry Traditionnel</h3>
+                            <p class="product-description">Thiakry préparé selon la recette traditionnelle.</p>
+                            <div class="product-price">1 500 XOF</div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary add-to-cart" data-id="4">
+                                    <i class="fas fa-cart-plus"></i> Ajouter
+                                </button>
+                                <button class="btn btn-outline wishlist" data-id="4">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lait Caillé -->
+                    <div class="product-card" data-category="laitiers" data-new="true">
+                        <div class="product-badge badge-new">Nouveau</div>
+                        <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Lait Caillé">
+                        <div class="product-info">
+                            <h3>Lait Caillé Nature</h3>
+                            <p class="product-description">Lait caillé 100% naturel sans additifs.</p>
+                            <div class="product-price">1 200 XOF</div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary add-to-cart" data-id="5">
+                                    <i class="fas fa-cart-plus"></i> Ajouter
+                                </button>
+                                <button class="btn btn-outline wishlist" data-id="5">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Yaourt -->
+                    <div class="product-card" data-category="laitiers">
+                        <div class="product-badge badge-sale">Spécial</div>
+                        <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Yaourt">
+                        <div class="product-info">
+                            <h3>Yaourt au Lait de Chèvre</h3>
+                            <p class="product-description">Yaourt onctueux préparé avec du lait de chèvre local.</p>
+                            <div class="product-price">1 800 XOF</div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary add-to-cart" data-id="6">
+                                    <i class="fas fa-cart-plus"></i> Ajouter
+                                </button>
+                                <button class="btn btn-outline wishlist" data-id="6">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Farines -->
+            <div class="category-section" id="farines">
+                <div class="category-header">
+                    <h2 class="category-title">Farines</h2>
+                    <span class="category-count">3 produits</span>
+                </div>
+                <div class="products-grid">
+                    <!-- Arraw -->
+                    <div class="product-card" data-category="farines" data-popular="true">
+                        <div class="product-badge badge-best">Best-seller</div>
+                        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Arraw">
+                        <div class="product-info">
+                            <h3>Arraw de Mil</h3>
+                            <p class="product-description">Farine de mil précuite pour couscous parfait.</p>
+                            <div class="product-price">1 800 XOF</div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary add-to-cart" data-id="7">
+                                    <i class="fas fa-cart-plus"></i> Ajouter
+                                </button>
+                                <button class="btn btn-outline wishlist" data-id="7">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Farine de Maïs -->
+                    <div class="product-card" data-category="farines">
+                        <img src="https://images.unsplash.com/photo-1582926933075-8b0a9fea15b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Farine de Maïs">
+                        <div class="product-info">
+                            <h3>Farine de Maïs</h3>
+                            <p class="product-description">Farine fine de maïs local pour toutes vos préparations.</p>
+                            <div class="product-price">1 600 XOF</div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary add-to-cart" data-id="8">
+                                    <i class="fas fa-cart-plus"></i> Ajouter
+                                </button>
+                                <button class="btn btn-outline wishlist" data-id="8">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Mélange de Farines -->
+                    <div class="product-card" data-category="farines" data-promo="true">
+                        <div class="product-badge badge-sale">Promo</div>
+                        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Mélange de Farines">
+                        <div class="product-info">
+                            <h3>Mélange de Farines</h3>
+                            <p class="product-description">Mélange équilibré de farines pour pâtisserie.</p>
+                            <div class="product-price">
+                                <span class="old-price">2 100 XOF</span>
+                                <span>1 800 XOF</span>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary add-to-cart" data-id="9">
+                                    <i class="fas fa-cart-plus"></i> Ajouter
+                                </button>
+                                <button class="btn btn-outline wishlist" data-id="9">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Bango, Saint-Louis</p>
+                    <p><i class="fas fa-phone"></i> +221 33 123 45 67</p>
+                    <p><i class="fas fa-envelope"></i> contact@ctbango.sn</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="produits.html">Produits</a></li>
+                        <li><a href="a-propos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Horaires</h3>
+                    <p>Lun-Ven: 8h-18h</p>
+                    <p>Samedi: 8h-16h</p>
+                    <p>Dimanche: Fermé</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Centre de Transformation de Bango</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+            this.innerHTML = navMenu.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Recherche
+        document.getElementById('productSearch').addEventListener('input', function() {
+            const term = this.value.toLowerCase();
+            const products = document.querySelectorAll('.product-card');
+            
+            products.forEach(product => {
+                const title = product.querySelector('h3').textContent.toLowerCase();
+                const description = product.querySelector('.product-description').textContent.toLowerCase();
+                
+                if (title.includes(term) || description.includes(term)) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        });
+
+        // Filtres
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const products = document.querySelectorAll('.product-card');
+                
+                if (filter === 'all') {
+                    products.forEach(product => product.style.display = 'block');
+                    return;
+                }
+                
+                products.forEach(product => {
+                    const hasFilter = product.getAttribute(`data-${filter}`) === 'true';
+                    product.style.display = hasFilter ? 'block' : 'none';
+                });
+            });
+        });
+
+        // Navigation par catégories
+        document.querySelectorAll('.category-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.category-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Panier
+        let cart = JSON.parse(localStorage.getItem('ctbango_cart')) || [];
+        
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const productId = this.getAttribute('data-id');
+                const productCard = this.closest('.product-card');
+                const productName = productCard.querySelector('h3').textContent;
+                
+                // Ajouter au panier
+                cart.push({
+                    id: productId,
+                    name: productName,
+                    quantity: 1
+                });
+                
+                localStorage.setItem('ctbango_cart', JSON.stringify(cart));
+                
+                // Animation
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i> Ajouté';
+                setTimeout(() => this.innerHTML = originalText, 2000);
+            });
+        });
+
+        // Liste de souhaits
+        document.querySelectorAll('.wishlist').forEach(button => {
+            button.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('far')) {
+                    icon.classList.replace('far', 'fas');
+                } else {
+                    icon.classList.replace('fas', 'far');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
